@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сайты под ключ + Telegram-бот | Ваша студия</title>
+  <meta name="description" content="Создаём сайты и Telegram-ботов для бизнеса: быстро, адаптивно, с приёмом заявок и заказов прямо в Telegram.">
+  <meta name="theme-color" content="#0b1220">
+  <meta property="og:title" content="Сайты под ключ + Telegram-бот">
+  <meta property="og:description" content="Запуск за 5–7 дней. Заявки и заказы приходят в Telegram.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚀%3C/text%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#fff; --bg2:#f4f6fb; --text:#0f172a; --muted:#5b6478; --line:#e3e7f0;
+      --brand:#2563eb; --brand2:#7c3aed; --card:#fff; --shadow:0 10px 30px rgba(15,23,42,.08);
+      --r:18px; --max:1120px;
+    }
+    @media (prefers-color-scheme:dark){
+      :root{--bg:#0b1220;--bg2:#101a2e;--text:#eef2ff;--muted:#9aa6c0;--line:#1f2b45;--card:#111c33;--shadow:0 10px 30px rgba(0,0,0,.35)}
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+    body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+    img,svg{max-width:100%}
+    a{color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+    .skip{position:absolute;left:-999px;top:8px;background:var(--brand);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+    .skip:focus{left:8px}
+    :focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-radius:6px}
+
+    /* header */
+    header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+    .logo span{background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+    nav a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500}
+    nav a:hover{color:var(--text)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:600;text-decoration:none;
+      padding:13px 24px;border-radius:12px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 8px 20px rgba(37,99,235,.3);transition:transform .15s,box-shadow .15s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,99,235,.38)}
+    .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);box-shadow:none}
+    .btn.sm{padding:9px 16px;font-size:15px}
+    @media(max-width:760px){nav ul{display:none}}
+
+    /* hero */
+    .hero{padding:84px 0 70px;background:radial-gradient(900px 400px at 80% -10%,rgba(124,58,237,.18),transparent),radial-gradient(800px 400px at 0% 0%,rgba(37,99,235,.16),transparent)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+    .pill{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--muted);background:var(--card)}
+    h1{font-size:clamp(34px,5.2vw,58px);line-height:1.08;letter-spacing:-.03em;margin:18px 0}
+    h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:19px;color:var(--muted);max-width:540px}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 26px}
+    .stats{display:flex;gap:34px;flex-wrap:wrap}
+    .stats b{display:block;font-size:26px;letter-spacing:-.02em}
+    .stats span{font-size:14px;color:var(--muted)}
+    .mock{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+    .mock-bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+    .mock-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+    .mock-bar i:nth-child(2){background:#febc2e}.mock-bar i:nth-child(3){background:#28c840}
+    .mock-body{padding:22px;display:grid;gap:14px}
+    .sk{height:14px;border-radius:7px;background:var(--bg2)}
+    .sk.h{height:30px;width:70%;background:linear-gradient(90deg,var(--brand),var(--brand2));opacity:.85}
+    .sk.w{width:90%}.sk.n{width:55%}
+    .mock-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+    .mock-cards div{aspect-ratio:1;border-radius:12px;background:var(--bg2);display:grid;place-items:center;font-size:30px}
+    .bubble{margin:0 22px 22px;padding:12px 14px;border-radius:14px 14px 14px 4px;background:#229ed9;color:#fff;font-size:15px;max-width:85%}
+    @media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero{padding:56px 0 50px}}
+
+    /* sections */
+    section{padding:84px 0}
+    section.alt{background:var(--bg2)}
+    .eyebrow{color:var(--brand);font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+    h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.025em;margin:10px 0 14px}
+    .sub{color:var(--muted);max-width:620px;margin:0 0 44px}
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,rgba(37,99,235,.15),rgba(124,58,237,.15));margin-bottom:16px}
+    .card h3{margin:0 0 8px;font-size:19px}
+    .card p{margin:0;color:var(--muted);font-size:16px}
+    @media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.grid3{grid-template-columns:1fr}section{padding:60px 0}}
+
+    /* steps */
+    .steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;margin:0;padding:0}
+    .steps li{counter-increment:s;position:relative;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+    .steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700;margin-bottom:14px}
+    .steps h3{margin:0 0 6px;font-size:18px}.steps p{margin:0;color:var(--muted);font-size:15px}
+    @media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+    @media(max-width:600px){.steps{grid-template-columns:1fr}}
+
+    /* pricing */
+    .price{display:flex;flex-direction:column}
+    .price.top{border:2px solid var(--brand);position:relative}
+    .tag{position:absolute;top:-13px;left:24px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px}
+    .amount{font-size:36px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}
+    .amount small{font-size:15px;color:var(--muted);font-weight:500}
+    .price ul{list-style:none;padding:0;margin:18px 0 24px;display:grid;gap:10px;flex:1}
+    .price li{padding-left:28px;position:relative;font-size:16px}
+    .price li::before{content:"✓";position:absolute;left:0;color:var(--brand);font-weight:800}
+    .note{margin-top:22px;color:var(--muted);font-size:14px;text-align:center}
+
+    /* faq */
+    details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+    summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";font-size:22px;line-height:1;color:var(--brand)}
+    details[open] summary::after{content:"−"}
+    details p{margin:12px 0 0;color:var(--muted)}
+
+    /* form */
+    .form-box{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+    form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
+    label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+    input,select,textarea{display:block;width:100%;margin-top:6px;padding:13px 14px;font:inherit;font-weight:400;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+    .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+    #msg{margin:12px 0 0;font-size:15px;min-height:22px}
+    #msg.ok{color:#16a34a}#msg.err{color:#dc2626}
+    .contacts{display:grid;gap:14px;margin-top:24px}
+    .contacts a{display:flex;gap:12px;align-items:center;text-decoration:none;font-weight:600}
+    @media(max-width:860px){.form-box{grid-template-columns:1fr;gap:32px}}
+
+    footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span>Web</span>Studio</a>
+      <nav aria-label="Основная навигация">
+        <ul>
+          <li><a href="#services">Услуги</a></li>
+          <li><a href="#process">Как работаем</a></li>
+          <li><a href="#pricing">Цены</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+        </ul>
+      </nav>
+      <a class="btn sm" href="#contact">Заказать</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="top" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="pill">🚀 Запуск за 5–7 дней</span>
+          <h1>Сайт, который <em>приносит заказы</em> прямо в Telegram</h1>
+          <p class="lead">Делаем быстрые сайты и Telegram-боты для бизнеса. Клиент оставляет заявку, а вы мгновенно получаете её в мессенджер.</p>
+          <div class="cta">
+            <a class="btn" href="#contact">Получить расчёт</a>
+            <a class="btn ghost" href="#pricing">Смотреть цены</a>
+          </div>
+          <div class="stats">
+            <div><b>50+</b><span>проектов</span></div>
+            <div><b>5–7 дней</b><span>до запуска</span></div>
+            <div><b>24/7</b><span>поддержка бота</span></div>
+          </div>
+        </div>
+        <div class="mock" aria-hidden="true">
+          <div class="mock-bar"><i></i><i></i><i></i></div>
+          <div class="mock-body">
+            <div class="sk h"></div><div class="sk w"></div><div class="sk n"></div>
+            <div class="mock-cards"><div>👕</div><div>🎧</div><div>☕</div></div>
+          </div>
+          <div class="bubble">🛒 Новый заказ #A7K2 · 285 000 сум</div>
+        </div>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="eyebrow">Услуги</div>
+        <h2>Всё для продаж онлайн в одном месте</h2>
+        <p class="sub">От простой визитки до магазина с корзиной и ботом. Вы получаете готовый инструмент, а не просто картинку.</p>
+        <div class="grid3">
+          <article class="card"><div class="ico">🌐</div><h3>Сайт под ключ</h3><p>Современный адаптивный дизайн, который одинаково хорошо выглядит на телефоне и компьютере.</p></article>
+          <article class="card"><div class="ico">🤖</div><h3>Telegram-бот</h3><p>Принимает заявки и заказы, отвечает клиентам и присылает уведомления вам.</p></article>
+          <article class="card"><div class="ico">📱</div><h3>Telegram Mini App</h3><p>Магазин открывается внутри Telegram: клиенту не нужно никуда переходить.</p></article>
+          <article class="card"><div class="ico">⚡</div><h3>Высокая скорость</h3><p>Лёгкий код без лишних библиотек. Страница открывается мгновенно даже на слабом интернете.</p></article>
+          <article class="card"><div class="ico">🔎</div><h3>SEO-основа</h3><p>Правильная разметка и мета-теги, чтобы сайт находили в поиске.</p></article>
+          <article class="card"><div class="ico">🛠</div><h3>Поддержка</h3><p>Правим тексты, цены и товары, следим за работой сайта и бота.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" class="alt">
+      <div class="wrap">
+        <div class="eyebrow">Процесс</div>
+        <h2>Как мы работаем</h2>
+        <p class="sub">Четыре понятных шага, на каждом вы знаете, что происходит.</p>
+        <ol class="steps">
+          <li><h3>Заявка</h3><p>Вы описываете задачу, мы уточняем детали и называем цену.</p></li>
+          <li><h3>Дизайн</h3><p>Показываем макет, вносим правки до полного согласования.</p></li>
+          <li><h3>Разработка</h3><p>Делаем сайт и бота, подключаем уведомления в ваш Telegram.</p></li>
+          <li><h3>Запуск</h3><p>Размещаем на хостинге, обучаем работе и остаёмся на связи.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <div class="eyebrow">Цены</div>
+        <h2>Понятные тарифы</h2>
+        <p class="sub">Фиксированная стоимость без скрытых платежей. Точную цену назовём после обсуждения задачи.</p>
+        <div class="grid3">
+          <article class="card price">
+            <h3>Визитка</h3>
+            <div class="amount">от 500 000 <small>сум</small></div>
+            <ul><li>Одностраничный сайт</li><li>Адаптив под телефон</li><li>Форма заявки в Telegram</li><li>Базовое SEO</li></ul>
+            <a class="btn ghost" href="#contact" data-plan="Визитка">Выбрать</a>
+          </article>
+          <article class="card price top">
+            <span class="tag">Популярный</span>
+            <h3>Магазин + бот</h3>
+            <div class="amount">от 1 500 000 <small>сум</small></div>
+            <ul><li>Каталог и корзина</li><li>Telegram-бот и Mini App</li><li>Заказы приходят вам в Telegram</li><li>Подтверждение клиенту</li><li>Помощь с запуском</li></ul>
+            <a class="btn" href="#contact" data-plan="Магазин + бот">Выбрать</a>
+          </article>
+          <article class="card price">
+            <h3>Индивидуально</h3>
+            <div class="amount">по запросу</div>
+            <ul><li>Онлайн-оплата (Click, Payme)</li><li>Админ-панель</li><li>Рассылки и статусы заказов</li><li>Интеграции под ваш бизнес</li></ul>
+            <a class="btn ghost" href="#contact" data-plan="Индивидуально">Обсудить</a>
+          </article>
+        </div>
+        <p class="note">Цены ориентировочные. Замените их на свои в файле.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="wrap" style="max-width:780px">
+        <div class="eyebrow">FAQ</div>
+        <h2>Частые вопросы</h2>
+        <details><summary>Сколько времени занимает работа?</summary><p>Визитка делается за 2–3 дня, магазин с ботом за 5–7 дней. Срок зависит от скорости согласования материалов.</p></details>
+        <details><summary>Что нужно от меня?</summary><p>Описание бизнеса, логотип и фото, список товаров или услуг с ценами. Если чего-то нет, поможем подготовить.</p></details>
+        <details><summary>Как я буду получать заказы?</summary><p>Каждый заказ и каждая заявка приходят вам сообщением в Telegram. Дополнительно они сохраняются на сервере.</p></details>
+        <details><summary>Можно ли потом менять товары и цены?</summary><p>Да. Каталог хранится в простом файле, мы научим вас его менять или сделаем это за вас.</p></details>
+        <details><summary>Где будет размещён сайт?</summary><p>На надёжном хостинге с HTTPS. Поможем выбрать и настроить, домен оформляется на вас.</p></details>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap form-box">
+        <div>
+          <div class="eyebrow">Контакты</div>
+          <h2>Расскажите о задаче, и мы рассчитаем стоимость</h2>
+          <p class="sub" style="margin-bottom:0">Ответим в течение дня. Расчёт бесплатный и ни к чему не обязывает.</p>
+          <div class="contacts">
+            <a href="https://t.me/your_username" rel="noopener">✈️ Telegram: @your_username</a>
+            <a href="tel:+998900000000">📞 +998 90 000 00 00</a>
+          </div>
+        </div>
+        <form id="leadForm" novalidate>
+          <label>Ваше имя
+            <input name="name" required autocomplete="name" maxlength="100">
+          </label>
+          <label>Телефон или Telegram
+            <input name="contact" required autocomplete="tel" maxlength="100" placeholder="+998 90 123 45 67 или @username">
+          </label>
+          <label>Что нужно сделать
+            <select name="plan" id="plan">
+              <option value="">Пока не знаю</option>
+              <option>Визитка</option>
+              <option>Магазин + бот</option>
+              <option>Индивидуально</option>
+            </select>
+          </label>
+          <label>Комментарий
+            <textarea name="message" rows="3" maxlength="1000" placeholder="Коротко о вашем бизнесе"></textarea>
+          </label>
+          <div class="hp" aria-hidden="true"><label>Сайт<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn" id="send" type="submit" style="width:100%">Отправить заявку</button>
+          <p id="msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© <span id="year"></span> WebStudio. Все права защищены.</span>
+      <a href="#top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // выбор тарифа подставляется в форму
+    document.querySelectorAll('[data-plan]').forEach(function (a) {
+      a.addEventListener('click', function () { document.getElementById('plan').value = a.dataset.plan; });
+    });
+
+    var form = document.getElementById('leadForm'),
+        msg = document.getElementById('msg'),
+        btn = document.getElementById('send');
+
+    function show(text, ok) { msg.textContent = text; msg.className = ok ? 'ok' : 'err'; }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = Object.fromEntries(new FormData(form));
+      if (!d.name.trim() || d.contact.trim().length < 5) { show('Укажите имя и телефон или Telegram', false); return; }
+      btn.disabled = true; btn.textContent = 'Отправляем…'; show('', true);
+      fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Ошибка'); }); })
+        .then(function () { form.reset(); show('Спасибо! Заявка отправлена, мы скоро свяжемся с вами.', true); })
+        .catch(function (err) { show(err.message || 'Не удалось отправить. Напишите нам в Telegram.', false); })
+        .then(function () { btn.disabled = false; btn.textContent = 'Отправить заявку'; });
+    });
+  })();
+  </script>
+</body>
+</html>
